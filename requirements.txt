@@ -1,0 +1,11 @@
+langchain
+langchain-ollama
+requests
+httpx
+pandas
+numpy
+matplotlib
+tqdm
+datasets
+psutil
+python-dotenv

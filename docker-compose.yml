@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: ["gpu"]
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: onlab-app
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    command: ["bash", "-c", "tail -f /dev/null"]
+
+volumes:
+  ollama_data:
